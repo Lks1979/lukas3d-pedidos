@@ -17,7 +17,7 @@
         <thead><tr><th>Pedido / Cliente</th><th>Produto</th><th>Valor</th><th>Pagamento</th><th>Produção</th><th>Prazo</th><th>Ações</th></tr></thead>
         <tbody>
           @for(p of filtrados;track p.id){
-            <tr>
+            <tr [class.delivered]="p.status === 'Entregue'">
               <td><b>{{p.cliente}}</b><small>{{p.id}}</small></td>
               <td>{{produtos(p)}}<small>{{itens(p).length}} produto(s)</small></td>
               <td>{{moeda(total(p))}}</td>

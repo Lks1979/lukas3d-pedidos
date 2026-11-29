@@ -108,4 +108,7 @@
 .migration p{color:#718078;line-height:1.5}
 .loading{padding:25px;color:#718078}
 button:disabled{cursor:wait;opacity:.65}
+.tablewrap tbody tr.delivered{background:#e2f5e8}
+.tablewrap tbody tr.delivered td small{color:#497a55}
+.tablewrap tbody tr.delivered .pill{background:#c9ebd2;color:#1f6335}
 @media(max-width:600px){.auth-card{padding:22px}.account{gap:6px}.account>span{display:none}.account button{padding:9px}.alert.warning{align-items:flex-start;flex-direction:column}}
