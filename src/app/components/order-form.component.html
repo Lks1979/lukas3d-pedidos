@@ -7,6 +7,7 @@
     <form (ngSubmit)="enviar()">
       <div class="fields">
         <label>Nome do cliente *<input name="cliente" [(ngModel)]="form.cliente" required placeholder="Ex.: Maria Silva"></label>
+        <label>WhatsApp do cliente<input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" [(ngModel)]="form.whatsapp" placeholder="Ex.: (11) 99999-9999"></label>
         <div class="wide product-list">
           <div class="product-list-head">
             <strong>Produtos do pedido</strong>
