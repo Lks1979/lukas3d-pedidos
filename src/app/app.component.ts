@@ -111,8 +111,8 @@ export class AppComponent {
     if (!pedido.id) {
       pedido.id = 'PD-' + Date.now().toString(36).toUpperCase();
       pedido.criadoEm = new Date().toISOString();
-      if (await this.executarOperacao(() => this.store.adicionar(pedido))) this.fecharFormulario();
-    } else if (await this.executarOperacao(() => this.store.editarPedido(pedido))) {
+      if (await this.executarOperacao(() => this.store.adicionar(this.pedidoComPagamentoAtualizado(pedido)))) this.fecharFormulario();
+    } else if (await this.executarOperacao(() => this.store.editarPedido(this.pedidoComPagamentoAtualizado(pedido)))) {
       this.fecharFormulario();
     }
   }
@@ -124,7 +124,7 @@ export class AppComponent {
 
   async atualizarStatus(pedido: Pedido, status: Status) {
     if (this.store.carregando()) return;
-    await this.executarOperacao(() => this.store.atualizar({ ...pedido, status }));
+    await this.executarOperacao(() => this.store.atualizar(this.pedidoComPagamentoAtualizado({ ...pedido, status })));
   }
 
   async excluirPedido(pedido: Pedido) {
@@ -186,6 +186,10 @@ export class AppComponent {
       this.erro.set(`Não foi possível salvar as alterações. ${this.mensagemErro(error)}`);
       return false;
     }
+  }
+
+  private pedidoComPagamentoAtualizado(pedido: Pedido): Pedido {
+    return pedido.status === 'Entregue' ? { ...pedido, pagamento: 'Pago' } : pedido;
   }
 
   private mensagemErro(error: unknown): string {
