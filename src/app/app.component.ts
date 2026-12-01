@@ -124,7 +124,11 @@ export class AppComponent {
 
   async atualizarStatus(pedido: Pedido, status: Status) {
     if (this.store.carregando()) return;
-    await this.executarOperacao(() => this.store.atualizar(this.pedidoComPagamentoAtualizado({ ...pedido, status })));
+    await this.executarOperacao(() => this.store.atualizar({
+      ...pedido,
+      status,
+      pagamento: status === 'Entregue' ? 'Pago' : 'Pendente'
+    }));
   }
 
   async excluirPedido(pedido: Pedido) {
